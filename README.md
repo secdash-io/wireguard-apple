@@ -1,13 +1,34 @@
-# [WireGuard](https://www.wireguard.com/) for iOS and macOS
+# wireguard-apple (fork by secdash.io LLC)
 
-This project contains an application for iOS and for macOS, as well as many components shared between the two of them. You may toggle between the two platforms by selecting the target from within Xcode.
+This is a fork of [WireGuard for iOS and macOS](https://git.zx2c4.com/wireguard-apple), maintained by secdash.io LLC. It keeps the original code building with current versions of Xcode and Go.
+
+This is not the official WireGuard repository, and it is not affiliated with or endorsed by the WireGuard project. For the official apps, visit [wireguard.com/install](https://www.wireguard.com/install/).
+
+## Changes in this fork
+
+- Updated `wireguard-go` to the version of October 2026
+- Updated the Go packages `crypto`, `net` and `sys` (building now requires Go 1.26 or later)
+- Fixed a missing system header that newer Xcode versions reject
+- Fixed the Makefile so that Xcode finds a Go installation from Homebrew
+- Raised the Swift tools version to 5.5, which the package manifest requires
+- Fixed a compiler warning in `WireGuardAdapter.swift`
+
+The app's features and user interface are unchanged.
+
+## Status
+
+The macOS app builds for Intel and Apple Silicon. The iOS app has not been tested with these changes.
+
+## Contact
+
+Please report problems with this fork in its [issue tracker](https://github.com/secdash-io/wireguard-apple/issues), not to the WireGuard project.
 
 ## Building
 
 - Clone this repo:
 
 ```
-$ git clone https://git.zx2c4.com/wireguard-apple
+$ git clone https://github.com/secdash-io/wireguard-apple
 $ cd wireguard-apple
 ```
 
@@ -37,7 +58,7 @@ $ open WireGuard.xcodeproj
 1. Open your Xcode project and add the Swift package with the following URL:
    
    ```
-   https://git.zx2c4.com/wireguard-apple
+   https://github.com/secdash-io/wireguard-apple
    ```
    
 2. `WireGuardKit` links against `wireguard-go-bridge` library, but it cannot build it automatically
@@ -78,6 +99,10 @@ $ open WireGuard.xcodeproj
 Note that if you ship your app for both iOS and macOS, make sure to repeat the steps 2-4 twice, 
 once per platform.
 
+## License and trademark
+
+The code is available under the MIT License, see [COPYING](COPYING). The original code is Copyright © 2018-2023 WireGuard LLC. "WireGuard" is a registered trademark of Jason A. Donenfeld.
+
 ## MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
@@ -97,3 +122,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Φτιαγμένο με αγάπη στην Κύπρο ❤️
