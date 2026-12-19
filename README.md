@@ -18,7 +18,7 @@ $ cp Sources/WireGuardApp/Config/Developer.xcconfig.template Sources/WireGuardAp
 $ vim Sources/WireGuardApp/Config/Developer.xcconfig
 ```
 
-- Install swiftlint and go 1.23.1 or later:
+- Install swiftlint and go 1.26 or later:
 
 ```
 $ brew install swiftlint go
